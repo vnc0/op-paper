@@ -1,4 +1,5 @@
 use op_paper::cli::{CliArgs, PaperArg};
+#[cfg(unix)]
 use op_paper::op_client::cli::CliOpProvider;
 use op_paper::op_client::{
     AccountInfo, ItemSummary, OpError, OpProvider, VaultRef, VaultSummary, WhoAmI,

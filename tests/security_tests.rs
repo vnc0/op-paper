@@ -199,6 +199,6 @@ fn output_guard_refuses_tty_and_persistent_disk() {
 #[test]
 fn process_hardening_disables_core_dumps() {
     let status = security::harden_process();
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     assert!(status.core_dumps_disabled);
 }
