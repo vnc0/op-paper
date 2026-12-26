@@ -1,0 +1,174 @@
+[
+  {
+    "id": "item_login_001",
+    "title": "GitHub Personal 🔑",
+    "version": 4,
+    "vault": { "id": "vault_personal", "name": "Personal" },
+    "category": "LOGIN",
+    "tags": ["dev", "critical"],
+    "favorite": true,
+    "created_at": "2024-01-10T12:00:00Z",
+    "updated_at": "2026-05-01T08:30:00Z",
+    "urls": [
+      { "label": "website", "primary": true, "href": "https://github.com/login" }
+    ],
+    "sections": [
+      { "id": "sec_recovery", "label": "Recovery Codes" }
+    ],
+    "fields": [
+      { "id": "username", "type": "STRING", "purpose": "USERNAME", "label": "username", "value": "alice@example.org" },
+      { "id": "password", "type": "CONCEALED", "purpose": "PASSWORD", "label": "password", "value": "CANARY_SECRET_LOGIN_0O1lI5S2Z8B" },
+      {
+        "id": "totp",
+        "type": "OTP",
+        "label": "one-time password",
+        "value": "otpauth://totp/GitHub:alice?secret=JBSWY3DPEHPK3PXP&issuer=GitHub&algorithm=SHA256&digits=8&period=60",
+        "totp": "999999"
+      },
+      {
+        "id": "passkey_1",
+        "type": "PASSKEY",
+        "label": "Passkey",
+        "value": { "rp_id": "github.com", "user_name": "alice", "credential_id": "cred_abc123" }
+      },
+      {
+        "id": "rec_1",
+        "type": "CONCEALED",
+        "label": "Backup Code 1",
+        "value": "CANARY_BACKUP_CODE_4421",
+        "section": { "id": "sec_recovery", "label": "Recovery Codes" }
+      },
+      {
+        "id": "linked_ssh",
+        "type": "REFERENCE",
+        "label": "Linked SSH Key",
+        "value": "item_ssh_004"
+      },
+      {
+        "id": "notesPlain",
+        "type": "STRING",
+        "purpose": "NOTES",
+        "label": "notesPlain",
+        "value": "Primary developer account."
+      }
+    ],
+    "files": []
+  },
+  {
+    "id": "item_card_002",
+    "title": "Emergency Visa Card",
+    "version": 2,
+    "vault": { "id": "vault_personal", "name": "Personal" },
+    "category": "CREDIT_CARD",
+    "tags": ["finance"],
+    "favorite": false,
+    "urls": [],
+    "sections": [],
+    "fields": [
+      { "id": "cardholder", "type": "STRING", "label": "cardholder name", "value": "Alice Example" },
+      { "id": "ccnum", "type": "CREDIT_CARD_NUMBER", "label": "number", "value": "4111222233334444" },
+      { "id": "expiry", "type": "MONTH_YEAR", "label": "expiry date", "value": "202908" },
+      { "id": "cvv", "type": "CONCEALED", "label": "verification number", "value": "739" }
+    ],
+    "files": []
+  },
+  {
+    "id": "item_crypto_003",
+    "title": "Hardware Wallet Seed",
+    "version": 1,
+    "vault": { "id": "vault_personal", "name": "Personal" },
+    "category": "CRYPTO_WALLET",
+    "tags": ["cold-storage"],
+    "favorite": true,
+    "urls": [],
+    "sections": [],
+    "fields": [
+      {
+        "id": "recovery_phrase",
+        "type": "CONCEALED",
+        "label": "recovery phrase",
+        "value": "abandon ability able about above absent absorb abstract absurd abuse access accident account accuse achieve acid acoustic acquire across act action actor actress actual"
+      },
+      { "id": "wallet_addr", "type": "STRING", "label": "wallet address", "value": "bc1qexampleaddress000000000000" }
+    ],
+    "files": []
+  },
+  {
+    "id": "item_ssh_004",
+    "title": "Production Bastion SSH Key",
+    "version": 1,
+    "vault": { "id": "vault_infra", "name": "Infrastructure" },
+    "category": "SSH_KEY",
+    "tags": ["ssh"],
+    "favorite": false,
+    "urls": [],
+    "sections": [],
+    "fields": [
+      { "id": "public_key", "type": "STRING", "label": "public key", "value": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleSyntheticPublicKeyOnly alice@bastion" },
+      { "id": "fingerprint", "type": "STRING", "label": "fingerprint", "value": "SHA256:SyntheticFingerprint12345" },
+      {
+        "id": "private_key",
+        "type": "SSHKEY",
+        "label": "private key",
+        "value": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEISyntheticPkcs8KeyMaterialNotReal0000000000\n-----END PRIVATE KEY-----",
+        "ssh_formats": {
+          "openssh": {
+            "value": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nSyntheticOpenSshKeyMaterialNotReal000000000000000000000000000000000000\n-----END OPENSSH PRIVATE KEY-----"
+          }
+        }
+      }
+    ],
+    "files": []
+  },
+  {
+    "id": "item_identity_005",
+    "title": "Alice Identity Café",
+    "version": 1,
+    "vault": { "id": "vault_personal", "name": "Personal" },
+    "category": "IDENTITY",
+    "tags": [],
+    "favorite": false,
+    "urls": [],
+    "sections": [],
+    "fields": [
+      { "id": "firstname", "type": "STRING", "label": "first name", "value": "Alice" },
+      {
+        "id": "address",
+        "type": "ADDRESS",
+        "label": "address",
+        "value": { "street": "123 Cold Storage Way", "city": "Zurich", "state": "ZH", "zip": "8001", "country": "Switzerland" }
+      }
+    ],
+    "files": []
+  },
+  {
+    "id": "item_doc_006",
+    "title": "Tax Return PDF",
+    "version": 1,
+    "vault": { "id": "vault_personal", "name": "Personal" },
+    "category": "DOCUMENT",
+    "tags": ["tax"],
+    "favorite": false,
+    "urls": [],
+    "sections": [],
+    "fields": [],
+    "files": [
+      { "id": "file_tax_01", "name": "tax-return-2025.pdf", "size": 245760, "content_path": "/v1/vaults/vault_personal/items/item_doc_006/files/file_tax_01/content" }
+    ]
+  },
+  {
+    "id": "item_unknown_007",
+    "title": "Future Quantum Vault Entry",
+    "version": 1,
+    "vault": { "id": "vault_infra", "name": "Infrastructure" },
+    "category": "FUTURE_QUANTUM_KEY",
+    "tags": [],
+    "favorite": false,
+    "urls": [],
+    "sections": [],
+    "fields": [
+      { "id": "lattice", "type": "QUANTUM_LATTICE", "label": "Lattice Seed", "value": "Q-SEED-998877" }
+    ],
+    "files": []
+  }
+]

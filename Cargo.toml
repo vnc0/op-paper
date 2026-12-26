@@ -1,0 +1,42 @@
+[package]
+name = "op-paper"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Zero-disk, memory-locked 1Password cold-storage PDF printer"
+repository = "https://github.com/vnc0/op-paper"
+homepage = "https://github.com/vnc0/op-paper"
+readme = "README.md"
+license = "Unlicense"
+keywords = ["1password", "backup", "cold-storage", "pdf", "security"]
+categories = ["command-line-utilities", "cryptography"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+flate2 = "1"
+libc = "0.2"
+pdf-writer = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+time = { version = "0.3", features = ["formatting"] }
+ttf-parser = "0.25"
+zeroize = { version = "1", features = ["derive"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Printing",
+    "Win32_Security",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
