@@ -310,7 +310,7 @@ fn unlock_slice(_slice: &[u8]) {}
 mod tests {
     use super::*;
 
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     #[test]
     fn page_refcounting_keeps_shared_page_locked_until_all_secrets_drop() {
         let s1 = LockedSecret::new("secret_one_value".to_string());
